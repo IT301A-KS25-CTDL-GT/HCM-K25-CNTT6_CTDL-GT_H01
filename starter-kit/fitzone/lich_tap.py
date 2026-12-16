@@ -65,10 +65,26 @@ class LichTap:
             return None
         action = self._lich_su.pop()
         self._lam_lai.push(action)
-        
+
+        kind = action[0]
+        ma_hoi_vien = action[1]
+        if kind == "đạt":
+            if self.ds_tap and self.ds_tap[-1] == ma_hoi_vien:
+                self.ds_tap.pop()
+            elif ma_hoi_vien in self.ds_tap:
+                self.ds_tap.remove(ma_hoi_vien)
+            return ma_hoi_vien
+
+        if kind == "huy":
+            vi_tri = action[2]
+            vi_tri = max(0, min(vi_tri, len(self.ds_tap)))        
+            self.ds_tap.insert(vi_tri, ma_hoi_vien)
+            return ma_hoi_vien
+
+        return None
 
     def lam_lai(self):
         """Mục 4.4. Làm lại thao tác ở đỉnh _lam_lai trực tiếp trên ds_tap (không gọi dat_tap, huy_tap),
         đẩy chính bộ đó vào _lich_su một lần, trả về mã hội viên. _lam_lai rỗng thì trả None."""
         # HOAN_THIEN
-        pass
+    

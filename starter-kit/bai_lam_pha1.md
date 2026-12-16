@@ -3,7 +3,7 @@
 - **Mã đề:** 06
 - **Họ tên:** Nguyễn Văn Minh Tín
 - **Lớp:** K25-CNTT6
-- **Link repository:** 
+- **Link repository:** https://github.com/IT301A-KS25-CTDL-GT/HCM-K25-CNTT6_CTDL-GT_H01
 - **Hệ điều hành (Windows/macOS):** Window 
 - **Phiên bản Python (gõ `python --version`):** 3.14.5
 

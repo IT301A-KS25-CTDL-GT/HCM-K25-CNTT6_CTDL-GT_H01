@@ -70,6 +70,21 @@ class LinkedQueue:
         """PHA 2 (Mục 4.6). Hội viên có mã hội viên value rời hàng: bỏ node đầu tiên có giá trị value.
         Có thì trả True, không có thì trả False và hàng giữ nguyên."""
         # PHA_2
-        pass
-
-
+        previous = None          # node đứng trước current
+        current = self.head      # node đang xét, bắt đầu từ đầu hàng
+        while current is not None:
+            if current.value == value:
+                if previous is None:
+                    # Node cần bỏ là node đầu: head chuyển sang node kế tiếp
+                    self.head = current.next
+                else:
+                    # Node giữa hoặc cuối: nối node trước với node sau
+                    previous.next = current.next
+                if current is self.tail:
+                    # Bỏ node cuối thì tail lùi về node trước (None nếu hàng rỗng)
+                    self.tail = previous
+                self._size -= 1
+                return True      # chỉ bỏ node khớp đầu tiên
+            previous = current
+            current = current.next
+        return False             # duyệt hết mà không thấy, hàng giữ nguyên

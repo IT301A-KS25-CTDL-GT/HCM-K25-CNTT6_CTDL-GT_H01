@@ -57,34 +57,54 @@ class LichTap:
         return False
 
     def hoan_tac(self):
-        """Bỏ thao tác gần nhất, đưa danh sách về trạng thái trước thao tác đó, trả về mã hội viên.
-        Không có thao tác nào thì trả None.
-        Mục 4.4: đẩy bộ thao tác vừa bỏ vào _lam_lai."""
-        # HOAN_THIEN
+        """Mục 4.3. Hoàn tác thao tác gần nhất trên ds_tap"""
         if self._lich_su.is_empty():
             return None
+        
         action = self._lich_su.pop()
-        self._lam_lai.push(action)
-
         kind = action[0]
         ma_hoi_vien = action[1]
-        if kind == "đạt":
-            if self.ds_tap and self.ds_tap[-1] == ma_hoi_vien:
-                self.ds_tap.pop()
-            elif ma_hoi_vien in self.ds_tap:
+
+        if kind == "dat":
+            # Hoàn tác việc đặt -> xóa khỏi ds_tap
+            if ma_hoi_vien in self.ds_tap:
                 self.ds_tap.remove(ma_hoi_vien)
+            self._lam_lai.push(action)
             return ma_hoi_vien
 
-        if kind == "huy":
+        elif kind == "huy":
+            # Hoàn tác việc hủy -> chèn lại vào đúng vị trí cũ
             vi_tri = action[2]
-            vi_tri = max(0, min(vi_tri, len(self.ds_tap)))        
+            vi_tri = max(0, min(vi_tri, len(self.ds_tap)))
             self.ds_tap.insert(vi_tri, ma_hoi_vien)
+            self._lam_lai.push(action)
             return ma_hoi_vien
 
         return None
 
     def lam_lai(self):
-        """Mục 4.4. Làm lại thao tác ở đỉnh _lam_lai trực tiếp trên ds_tap (không gọi dat_tap, huy_tap),
-        đẩy chính bộ đó vào _lich_su một lần, trả về mã hội viên. _lam_lai rỗng thì trả None."""
-        # HOAN_THIEN
+        """Mục 4.4. Làm lại thao tác ở đỉnh _lam_lai trực tiếp trên ds_tap"""
+        if self._lam_lai.is_empty():
+            return None
+
+        action = self._lam_lai.pop()
+        kind = action[0]
+        ma_hoi_vien = action[1]
+
+        if kind == "dat":
+            self.ds_tap.append(ma_hoi_vien)
+            self._lich_su.push(action)
+            return ma_hoi_vien
+
+        elif kind == "huy":
+            vi_tri = action[2]
+            # Sửa lại dòng 102 bị thiếu điều kiện so sánh
+            if 0 <= vi_tri < len(self.ds_tap) and self.ds_tap[vi_tri] == ma_hoi_vien:
+                self.ds_tap.pop(vi_tri)
+            elif ma_hoi_vien in self.ds_tap:
+                self.ds_tap.remove(ma_hoi_vien)
+            self._lich_su.push(action)
+            return ma_hoi_vien
+
+        return None
     
